@@ -114,6 +114,10 @@ def test_slugify():
     x, y = ('-☀- pretty waves under the sunset 😎', '--~pretty~waves~under~the~sunset')
     eq_(slugify(x, space_replacement='~'), y)
 
+    # A regex metacharacter must remain a literal space replacement.
+    eq_(slugify('Hello World', ok='-_~^', space_replacement='^'), 'hello^world')
+    eq_(slugify('foo bar baz', ok='^', space_replacement='^'), 'foo^bar^baz')
+
     #Test default auto space replacement
     x, y = ('-☀- pretty waves under the sunset 😎', 'pretty~waves~under~the~sunset')
     eq_(slugify(x, ok='~'), y)
